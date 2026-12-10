@@ -1,0 +1,27 @@
+# Mapping 3: academic enrolments -> miu:Enrolment
+#
+# Academics identifies students by registration number; the crosswalk
+# turns that into the university-wide student number.
+
+CONSTRUCT {
+  ?enrolment a miu:Enrolment ;
+             miu:semester    ?semester ;
+             miu:grade       ?grade ;
+             miu:isForCourse ?course .
+  ?student miu:hasEnrolment ?enrolment .
+}
+WHERE {
+  ?e a acad:Enrolment ;
+     acad:regNo    ?regNo ;
+     acad:semester ?semester ;
+     acad:course   ?code .
+  OPTIONAL { ?e acad:grade ?grade }
+
+  ?link a link:StudentLink ;
+        link:reg_no     ?regNo ;
+        link:student_id ?sid .
+
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/student/", ?sid))  AS ?student)
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/course/", ?code))  AS ?course)
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/enrolment/", ?sid, "-", ?semester, "-", ?code)) AS ?enrolment)
+}

@@ -1,0 +1,13 @@
+# Q6. Department membership, read through miu:hasMember and miu:Person.
+# Neither is asserted by any mapping: both come from the reasoner
+# (hasMember is the inverse of belongsToDepartment; Student is a Person).
+
+SELECT ?department (COUNT(DISTINCT ?p) AS ?members) (COUNT(DISTINCT ?alumnus) AS ?alumni)
+WHERE {
+  ?d miu:departmentName ?department ;
+     miu:hasMember ?p .
+  ?p a miu:Person .
+  OPTIONAL { ?p a miu:Alumnus . BIND (?p AS ?alumnus) }
+}
+GROUP BY ?department
+ORDER BY ?department

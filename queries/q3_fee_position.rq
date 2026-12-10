@@ -1,0 +1,22 @@
+# Q3. Fee position per student: total charged, total paid, balance.
+# Charges and payments are summed separately, then compared.
+
+SELECT ?studentNumber ?name ?charged ?paid ((?charged - ?paid) AS ?balance)
+WHERE {
+  ?s a miu:Student ;
+     miu:studentNumber ?studentNumber ;
+     miu:fullName      ?name .
+  OPTIONAL {
+    SELECT ?s (SUM(?a) AS ?chargedSum)
+    WHERE { ?s miu:hasTransaction ?t . ?t a miu:Charge ; miu:amountKES ?a . }
+    GROUP BY ?s
+  }
+  OPTIONAL {
+    SELECT ?s (SUM(?a) AS ?paidSum)
+    WHERE { ?s miu:hasTransaction ?t . ?t a miu:Payment ; miu:amountKES ?a . }
+    GROUP BY ?s
+  }
+  BIND (COALESCE(?chargedSum, 0) AS ?charged)
+  BIND (COALESCE(?paidSum, 0)    AS ?paid)
+}
+ORDER BY DESC(?balance) ?studentNumber

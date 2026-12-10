@@ -1,0 +1,13 @@
+# Q2. Courses by department with the number of students enrolled.
+
+SELECT ?department ?courseCode ?courseTitle ?credits (COUNT(?enrolment) AS ?enrolled)
+WHERE {
+  ?d miu:departmentName ?department ;
+     miu:offersCourse ?c .
+  ?c miu:courseCode  ?courseCode ;
+     miu:courseTitle ?courseTitle ;
+     miu:credits     ?credits .
+  OPTIONAL { ?enrolment miu:isForCourse ?c }
+}
+GROUP BY ?department ?courseCode ?courseTitle ?credits
+ORDER BY ?department ?courseCode

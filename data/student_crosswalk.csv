@@ -1,0 +1,10 @@
+student_id,admission_no,reg_no,reg_match_method,reg_match_score,finance_ref,fin_match_method,fin_match_score
+S0001,ADM/2020/014,MIU/BS/20/0114,email,1.0,FIN-0114,email,1.0
+S0002,ADM/2024/001,MIU/CS/24/0001,email,1.0,FIN-0001,email,1.0
+S0003,ADM/2024/002,MIU/BS/24/0002,email,1.0,FIN-0002,email,1.0
+S0004,ADM/2024/003,MIU/CS/24/0003,email,1.0,FIN-0003,"name (same words, any order)",0.9
+S0005,ADM/2024/004,MIU/CM/24/0004,name and date of birth,0.95,FIN-0004,email,1.0
+S0006,ADM/2024/005,MIU/BS/24/0005,email,1.0,FIN-0005,email,1.0
+S0007,ADM/2024/006,MIU/CS/24/0006,email,1.0,FIN-0006,"name (same words, any order)",0.9
+S0008,ADM/2024/007,,no academic record,0.0,FIN-0007,email,1.0
+,,,,,FIN-0099,unmatched,0.0

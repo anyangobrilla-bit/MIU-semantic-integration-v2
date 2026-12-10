@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AcademicRecords institution="Meridian International University">
+  <Departments>
+    <Department code="COMP">Computing</Department>
+    <Department code="BUS">Business</Department>
+    <Department code="COMM">Communication</Department>
+  </Departments>
+  <CourseCatalogue>
+    <Course code="CS101" department="COMP" credits="3">Introduction to Programming</Course>
+    <Course code="CS102" department="COMP" credits="3">Database Systems</Course>
+    <Course code="CS201" department="COMP" credits="4">Data Structures</Course>
+    <Course code="BUS201" department="BUS" credits="3">Principles of Management</Course>
+    <Course code="BUS202" department="BUS" credits="3">Business Research Methods</Course>
+    <Course code="COM101" department="COMM" credits="3">Introduction to Communication</Course>
+  </CourseCatalogue>
+  <Students>
+    <Student regNo="MIU/CS/24/0001" status="Active">
+      <FullName>WANJIKU, Mary</FullName>
+      <DOB>15/03/2005</DOB>
+      <Email>Mary.Wanjiku@students.miu.ac.ke</Email>
+      <Enrolment semester="2024-S1" course="CS101" grade="A" />
+      <Enrolment semester="2024-S1" course="CS102" grade="B" />
+    </Student>
+    <Student regNo="MIU/BS/24/0002" status="Active">
+      <FullName>Kamau, John</FullName>
+      <DOB>22/07/2004</DOB>
+      <Email>john.kamau@students.miu.ac.ke</Email>
+      <Enrolment semester="2024-S1" course="BUS201" grade="B" />
+      <Enrolment semester="2024-S1" course="BUS202" />
+    </Student>
+    <Student regNo="MIU/CS/24/0003" status="Active">
+      <FullName>Achieng, Grace Atieno</FullName>
+      <DOB>02/11/2005</DOB>
+      <Email>GRACE.ACHIENG@students.miu.ac.ke</Email>
+      <Enrolment semester="2024-S1" course="CS101" grade="A" />
+      <Enrolment semester="2024-S1" course="CS201" />
+    </Student>
+    <Student regNo="MIU/CM/24/0004" status="Active">
+      <FullName>Mwangi, Peter</FullName>
+      <DOB>30/05/2003</DOB>
+      <Email />
+      <Enrolment semester="2024-S1" course="COM101" grade="C" />
+    </Student>
+    <Student regNo="MIU/BS/24/0005" status="Active">
+      <FullName>Njeri, Faith</FullName>
+      <DOB>09/01/2005</DOB>
+      <Email>faith.njeri@students.miu.ac.ke</Email>
+      <Enrolment semester="2024-S1" course="BUS201" />
+    </Student>
+    <Student regNo="MIU/CS/24/0006" status="Active">
+      <FullName>Otieno, Brian</FullName>
+      <DOB>18/09/2004</DOB>
+      <Email>brian.otieno@students.miu.ac.ke</Email>
+      <Enrolment semester="2024-S1" course="CS102" grade="B" />
+    </Student>
+    <Student regNo="MIU/BS/20/0114" status="Graduated">
+      <FullName>Chebet, Esther</FullName>
+      <DOB>01/12/2002</DOB>
+      <Email>esther.chebet@students.miu.ac.ke</Email>
+      <Enrolment semester="2022-S2" course="BUS202" grade="A" />
+    </Student>
+  </Students>
+</AcademicRecords>

@@ -1,0 +1,48 @@
+# Mapping 5: finance transactions -> miu:Charge / miu:Payment
+#
+# - Finance references are linked to students through the crosswalk.
+#   Rows whose reference matched no student are not mapped (they are
+#   reported by validation instead of being guessed).
+# - "KES 25,000" becomes the decimal 25000.
+# - Course titles in descriptions are resolved to course codes through the
+#   course lookup, which also catches the misspelt "Managment".
+
+CONSTRUCT {
+  ?txn a ?class ;
+       miu:transactionId   ?id ;
+       miu:amountKES       ?amount ;
+       miu:transactionDate ?date ;
+       miu:description     ?description ;
+       miu:relatesToCourse ?course .
+  ?student miu:hasTransaction ?txn .
+}
+WHERE {
+  VALUES (?type ?class) {
+    ("CHARGE"  miu:Charge)
+    ("PAYMENT" miu:Payment)
+  }
+
+  ?t a fin:Transaction ;
+     fin:TxnID       ?id ;
+     fin:StudentRef  ?ref ;
+     fin:Type        ?type ;
+     fin:Description ?description ;
+     fin:Amount      ?amountText ;
+     fin:TxnDate     ?dateText .
+
+  ?link a link:StudentLink ;
+        link:finance_ref ?ref ;
+        link:student_id  ?sid .
+
+  OPTIONAL {
+    ?courseLink a link:CourseLink ;
+                link:description ?description ;
+                link:course_code ?code .
+    BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/course/", ?code)) AS ?course)
+  }
+
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/student/", ?sid))   AS ?student)
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/transaction/", ?id)) AS ?txn)
+  BIND (STRDT(REPLACE(REPLACE(?amountText, "KES ", ""), ",", ""), xsd:decimal) AS ?amount)
+  BIND (STRDT(?dateText, xsd:date) AS ?date)
+}

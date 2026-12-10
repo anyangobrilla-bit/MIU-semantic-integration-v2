@@ -1,0 +1,31 @@
+# Mapping 2: the academics course catalogue -> miu:Department, miu:Course
+#
+# The course code is the canonical key for a course. Finance names courses
+# by title; those titles are resolved to codes in mapping 5.
+
+CONSTRUCT {
+  ?dept a miu:Department ;
+        miu:departmentCode ?deptCode ;
+        miu:departmentName ?deptName ;
+        miu:offersCourse   ?course .
+
+  ?course a miu:Course ;
+          miu:courseCode  ?code ;
+          miu:courseTitle ?title ;
+          miu:credits     ?credits .
+}
+WHERE {
+  ?d a acad:Department ;
+     acad:code ?deptCode ;
+     acad:name ?deptName .
+
+  ?c a acad:Course ;
+     acad:department ?deptCode ;
+     acad:code       ?code ;
+     acad:title      ?title ;
+     acad:credits    ?creditsText .
+
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/department/", ?deptCode)) AS ?dept)
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/course/", ?code))         AS ?course)
+  BIND (STRDT(?creditsText, xsd:integer)                 AS ?credits)
+}

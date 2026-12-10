@@ -1,0 +1,128 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix miu:  <http://www.miu.ac.ke/ontology/university#> .
+@prefix shp:  <http://www.miu.ac.ke/shapes#> .
+
+# Rules the integrated data must meet. They are checked against the graph
+# after reasoning, so inverse properties such as miu:enrolmentOf exist.
+
+shp:StudentShape
+    a sh:NodeShape ;
+    sh:targetClass miu:Student ;
+    sh:property [
+        sh:path miu:studentNumber ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^S[0-9]{4}$" ;
+        sh:message "Every student needs exactly one university student number (S0000)." ;
+    ] ;
+    sh:property [
+        sh:path miu:firstName ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Every student needs exactly one first name." ;
+    ] ;
+    sh:property [
+        sh:path miu:lastName ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Every student needs exactly one last name." ;
+    ] ;
+    sh:property [
+        sh:path miu:dateOfBirth ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Every student needs one date of birth typed as xsd:date." ;
+    ] ;
+    sh:property [
+        sh:path miu:admissionNumber ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Every student must come from exactly one admission record." ;
+    ] ;
+    sh:property [
+        sh:path miu:belongsToDepartment ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class miu:Department ;
+        sh:message "Every student belongs to exactly one department." ;
+    ] ;
+    sh:property [
+        sh:path miu:email ;
+        sh:maxCount 1 ;
+        sh:pattern "^[a-z0-9._]+@[a-z0-9.]+$" ;
+        sh:message "Emails are stored once, in lower case." ;
+    ] .
+
+shp:CourseShape
+    a sh:NodeShape ;
+    sh:targetClass miu:Course ;
+    sh:property [
+        sh:path miu:courseCode ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[A-Z]{2,4}[0-9]{3}$" ;
+    ] ;
+    sh:property [
+        sh:path miu:offeredBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class miu:Department ;
+        sh:message "Every course is offered by exactly one department." ;
+    ] .
+
+shp:EnrolmentShape
+    a sh:NodeShape ;
+    sh:targetClass miu:Enrolment ;
+    sh:property [
+        sh:path miu:isForCourse ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class miu:Course ;
+        sh:message "Every enrolment is for exactly one catalogue course." ;
+    ] ;
+    sh:property [
+        sh:path miu:enrolmentOf ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class miu:Student ;
+        sh:message "Every enrolment belongs to exactly one student." ;
+    ] ;
+    sh:property [
+        sh:path miu:semester ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[0-9]{4}-S[12]$" ;
+    ] .
+
+shp:TransactionShape
+    a sh:NodeShape ;
+    sh:targetClass miu:FinancialTransaction ;
+    sh:property [
+        sh:path miu:amountKES ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:message "Every transaction has one positive amount in KES." ;
+    ] ;
+    sh:property [
+        sh:path miu:transactionDate ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+    ] ;
+    sh:property [
+        sh:path miu:transactionOf ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class miu:Student ;
+        sh:message "Every transaction belongs to exactly one known student." ;
+    ] .
+
+shp:TuitionChargeShape
+    a sh:NodeShape ;
+    sh:targetClass miu:Charge ;
+    sh:sparql [
+        sh:message "A tuition charge must be linked to a catalogue course." ;
+        sh:prefixes miu: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this miu:description ?d .
+                FILTER (STRSTARTS(?d, "Tuition"))
+                FILTER NOT EXISTS { $this miu:relatesToCourse ?c }
+            }
+        """ ;
+    ] .
+
+miu: sh:declare [
+    sh:prefix "miu" ;
+    sh:namespace "http://www.miu.ac.ke/ontology/university#"^^xsd:anyURI ;
+] .

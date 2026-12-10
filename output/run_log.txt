@@ -1,0 +1,158 @@
+MIU semantic integration pipeline
+=================================
+
+Step 1: create source systems
+-----------------------------
+Admissions: 8 applicants -> data/admissions.db
+Academics: 6 courses, 7 students, 10 enrolments -> data/academics.xml
+Finance: 20 transactions -> data/finance.csv
+
+Step 2: match students and courses across sources
+-------------------------------------------------
+  S0001  ADM/2020/014   MIU/BS/20/0114  (email)  FIN-0114  (email)
+  S0002  ADM/2024/001   MIU/CS/24/0001  (email)  FIN-0001  (email)
+  S0003  ADM/2024/002   MIU/BS/24/0002  (email)  FIN-0002  (email)
+  S0004  ADM/2024/003   MIU/CS/24/0003  (email)  FIN-0003  (name (same words, any order))
+  S0005  ADM/2024/004   MIU/CM/24/0004  (name and date of birth)  FIN-0004  (email)
+  S0006  ADM/2024/005   MIU/BS/24/0005  (email)  FIN-0005  (email)
+  S0007  ADM/2024/006   MIU/CS/24/0006  (email)  FIN-0006  (name (same words, any order))
+  S0008  ADM/2024/007   -               (no academic record)  FIN-0007  (email)
+  -----  -              -               (-)  FIN-0099  (unmatched)
+Crosswalk: 8 students -> data/student_crosswalk.csv
+  Tuition - Introduction to Programming      -> CS101   (exact title, 1.0)
+  Tuition - Database Systems                 -> CS102   (exact title, 1.0)
+  Tuition - Principles of Management         -> BUS201  (exact title, 1.0)
+  Tuition - Business Research Methods        -> BUS202  (exact title, 1.0)
+  Tuition - Data Structures                  -> CS201   (exact title, 1.0)
+  Tuition - Introduction to Communication    -> COM101  (exact title, 1.0)
+  Tuition - Principles of Managment          -> BUS201  (fuzzy title, 0.98)
+Course lookup: 7 descriptions -> data/course_lookup.csv
+
+Step 3: lift sources to RDF (source vocabularies)
+-------------------------------------------------
+Admissions (SQLite): 8 rows
+Academics (XML): 26 elements
+Finance (CSV): 20 rows
+Linkage tables: 9 student links, 7 course links
+Raw graph: 475 triples -> output/01_raw_sources.ttl
+
+Step 4: apply semantic mappings (SPARQL CONSTRUCT)
+--------------------------------------------------
+  01_students.rq                     95 triples built,   95 new
+  02_departments_and_courses.rq      39 triples built,   39 new
+  03_enrolments.rq                   47 triples built,   47 new
+  04_alumni.rq                        1 triples built,    1 new
+  05_finance.rq                     124 triples built,  124 new
+Integrated graph: 306 triples -> output/02_integrated.ttl
+
+Step 5: OWL 2 RL reasoning
+--------------------------
+  fact                            asserted  after reasoning
+  Person (class)                         0                8
+  Student (class)                        8                8
+  FinancialTransaction (class)           0               19
+  enrolmentOf (inverse)                  0               10
+  transactionOf (inverse)                0               19
+  hasMember (inverse)                    0                8
+  offeredBy (inverse)                    0                6
+Graph after reasoning: 376 triples (70 inferred) -> output/03_integrated_inferred.ttl
+
+Step 6: validation
+------------------
+SHACL: conforms
+  PASS  Students (admissions rows vs miu:Student)         source: 8  |  graph: 8
+  PASS  Full names match admissions first + last name     source: 8 records  |  graph: 8 of 8
+  PASS  Enrolments (XML elements vs miu:Enrolment)        source: 10  |  graph: 10
+  PASS  Each student's course codes (XML vs graph)        source: 7 students  |  graph: 7 identical
+  PASS  Transactions for known students (CSV vs graph)    source: 19  |  graph: 19
+  PASS  Total charged, KES (CSV vs graph)                 source: 255,000  |  graph: 255,000
+  PASS  Total paid, KES (CSV vs graph)                    source: 200,000  |  graph: 200,000
+  PASS  Total outstanding, KES (CSV vs graph)             source: 55,000  |  graph: 55,000
+  PASS  Each student's balance (CSV vs graph)             source: 8 students  |  graph: 8 identical
+  PASS  Tuition charges linked to a catalogue course      source: all  |  graph: 0 unlinked
+  PASS  Finance rows with no matching student (kept out)  source: T0020 (FIN-0099, SAMUEL KIPROTICH)  |  graph: not in graph
+  PASS  Reasoning: students inferred to be miu:Person     source: 0 asserted  |  graph: 8 after reasoning
+Source comparison: 12 of 12 checks passed
+Report -> output/validation_report.md
+
+Step 7: SPARQL queries on the integrated graph
+----------------------------------------------
+
+Q1. One profile per student, joining the three departments' IDs.
+  studentNumber  name           department     admissionNumber  registrationNumber  financeReference  status 
+  -------------  -------------  -------------  ---------------  ------------------  ----------------  -------
+  S0001          Esther Chebet  Business       ADM/2020/014     MIU/BS/20/0114      FIN-0114          Alumnus
+  S0002          Mary Wanjiku   Computing      ADM/2024/001     MIU/CS/24/0001      FIN-0001          Current
+  S0003          John Kamau     Business       ADM/2024/002     MIU/BS/24/0002      FIN-0002          Current
+  S0004          Grace Achieng  Computing      ADM/2024/003     MIU/CS/24/0003      FIN-0003          Current
+  S0005          Peter Mwangi   Communication  ADM/2024/004     MIU/CM/24/0004      FIN-0004          Current
+  S0006          Faith Njeri    Business       ADM/2024/005     MIU/BS/24/0005      FIN-0005          Current
+  S0007          Brian Otieno   Computing      ADM/2024/006     MIU/CS/24/0006      FIN-0006          Current
+  S0008          Kevin Mutua    Communication  ADM/2024/007     -                   FIN-0007          Current
+
+Q2. Courses by department with the number of students enrolled.
+  department     courseCode  courseTitle                    credits  enrolled
+  -------------  ----------  -----------------------------  -------  --------
+  Business       BUS201      Principles of Management       3        2       
+  Business       BUS202      Business Research Methods      3        2       
+  Communication  COM101      Introduction to Communication  3        1       
+  Computing      CS101       Introduction to Programming    3        2       
+  Computing      CS102       Database Systems               3        2       
+  Computing      CS201       Data Structures                4        1       
+
+Q3. Fee position per student: total charged, total paid, balance.
+  studentNumber  name           charged  paid    balance
+  -------------  -------------  -------  ------  -------
+  S0003          John Kamau     50,000   30,000  20,000 
+  S0004          Grace Achieng  50,000   30,000  20,000 
+  S0006          Faith Njeri    25,000   10,000  15,000 
+  S0001          Esther Chebet  25,000   25,000  0      
+  S0002          Mary Wanjiku   50,000   50,000  0      
+  S0005          Peter Mwangi   25,000   25,000  0      
+  S0007          Brian Otieno   25,000   25,000  0      
+  S0008          Kevin Mutua    5,000    5,000   0      
+
+Q4. Students who owe fees, with their department, courses and balance.
+  name           department  courses         balance
+  -------------  ----------  --------------  -------
+  Grace Achieng  Computing   CS101, CS201    20,000 
+  John Kamau     Business    BUS202, BUS201  20,000 
+  Faith Njeri    Business    BUS201          15,000 
+
+Q5. How finance's course titles were resolved to catalogue courses.
+  transactionId  financeDescription                       courseCode  catalogueTitle               
+  -------------  ---------------------------------------  ----------  -----------------------------
+  T0004          Tuition - Principles of Management       BUS201      Principles of Management     
+  T0012          Tuition - Principles of Managment        BUS201      Principles of Management     
+  T0005          Tuition - Business Research Methods      BUS202      Business Research Methods    
+  T0016          Tuition - Business Research Methods      BUS202      Business Research Methods    
+  T0010          Tuition - Introduction to Communication  COM101      Introduction to Communication
+  T0001          Tuition - Introduction to Programming    CS101       Introduction to Programming  
+  T0007          Tuition - Introduction to Programming    CS101       Introduction to Programming  
+  T0002          Tuition - Database Systems               CS102       Database Systems             
+  T0014          Tuition - Database Systems               CS102       Database Systems             
+  T0008          Tuition - Data Structures                CS201       Data Structures              
+
+Q6. Department membership, read through miu:hasMember and miu:Person.
+  department     members  alumni
+  -------------  -------  ------
+  Business       3        1     
+  Communication  2        0     
+  Computing      3        0     
+  (Without reasoning this query returns 0 rows; with reasoning, 3.)
+
+Q7. Financial transactions by type, using inferred classes and links.
+  type     transactions  totalKES  students
+  -------  ------------  --------  --------
+  Charge   11            255,000   8       
+  Payment  8             200,000   8       
+  (Without reasoning this query returns 0 rows; with reasoning, 2.)
+
+Q8. Data quality: admitted students with no enrolment yet.
+  studentNumber  name         admissionDate  department   
+  -------------  -----------  -------------  -------------
+  S0008          Kevin Mutua  2024-08-30     Communication
+
+Results -> output/query_results.md
+
+Pipeline finished: all checks passed

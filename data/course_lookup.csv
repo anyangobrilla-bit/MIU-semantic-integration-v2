@@ -1,0 +1,8 @@
+description,course_code,method,score
+Tuition - Introduction to Programming,CS101,exact title,1.0
+Tuition - Database Systems,CS102,exact title,1.0
+Tuition - Principles of Management,BUS201,exact title,1.0
+Tuition - Business Research Methods,BUS202,exact title,1.0
+Tuition - Data Structures,CS201,exact title,1.0
+Tuition - Introduction to Communication,COM101,exact title,1.0
+Tuition - Principles of Managment,BUS201,fuzzy title,0.98

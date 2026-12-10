@@ -1,0 +1,425 @@
+@prefix miu: <http://www.miu.ac.ke/ontology/university#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.miu.ac.ke/resource/enrolment/S0001-2022-S2-BUS202> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0001> ;
+    miu:grade "A" ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/BUS202> ;
+    miu:semester "2022-S2" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0002-2024-S1-CS101> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0002> ;
+    miu:grade "A" ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/CS101> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0002-2024-S1-CS102> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0002> ;
+    miu:grade "B" ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/CS102> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0003-2024-S1-BUS201> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0003> ;
+    miu:grade "B" ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/BUS201> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0003-2024-S1-BUS202> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0003> ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/BUS202> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0004-2024-S1-CS101> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0004> ;
+    miu:grade "A" ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/CS101> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0004-2024-S1-CS201> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0004> ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/CS201> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0005-2024-S1-COM101> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0005> ;
+    miu:grade "C" ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/COM101> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0006-2024-S1-BUS201> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0006> ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/BUS201> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/enrolment/S0007-2024-S1-CS102> a miu:Enrolment ;
+    miu:enrolmentOf <http://data.miu.ac.ke/resource/student/S0007> ;
+    miu:grade "B" ;
+    miu:isForCourse <http://data.miu.ac.ke/resource/course/CS102> ;
+    miu:semester "2024-S1" .
+
+<http://data.miu.ac.ke/resource/transaction/T0001> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Introduction to Programming" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/CS101> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0001" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0002> .
+
+<http://data.miu.ac.ke/resource/transaction/T0002> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Database Systems" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/CS102> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0002" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0002> .
+
+<http://data.miu.ac.ke/resource/transaction/T0003> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 50000.0 ;
+    miu:description "M-Pesa payment" ;
+    miu:transactionDate "2024-02-05"^^xsd:date ;
+    miu:transactionId "T0003" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0002> .
+
+<http://data.miu.ac.ke/resource/transaction/T0004> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Principles of Management" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/BUS201> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0004" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0003> .
+
+<http://data.miu.ac.ke/resource/transaction/T0005> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Business Research Methods" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/BUS202> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0005" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0003> .
+
+<http://data.miu.ac.ke/resource/transaction/T0006> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 30000.0 ;
+    miu:description "Bank deposit" ;
+    miu:transactionDate "2024-02-10"^^xsd:date ;
+    miu:transactionId "T0006" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0003> .
+
+<http://data.miu.ac.ke/resource/transaction/T0007> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Introduction to Programming" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/CS101> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0007" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0004> .
+
+<http://data.miu.ac.ke/resource/transaction/T0008> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Data Structures" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/CS201> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0008" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0004> .
+
+<http://data.miu.ac.ke/resource/transaction/T0009> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 30000.0 ;
+    miu:description "M-Pesa payment" ;
+    miu:transactionDate "2024-03-01"^^xsd:date ;
+    miu:transactionId "T0009" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0004> .
+
+<http://data.miu.ac.ke/resource/transaction/T0010> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Introduction to Communication" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/COM101> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0010" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0005> .
+
+<http://data.miu.ac.ke/resource/transaction/T0011> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 25000.0 ;
+    miu:description "Bank deposit" ;
+    miu:transactionDate "2024-02-02"^^xsd:date ;
+    miu:transactionId "T0011" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0005> .
+
+<http://data.miu.ac.ke/resource/transaction/T0012> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Principles of Managment" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/BUS201> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0012" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0006> .
+
+<http://data.miu.ac.ke/resource/transaction/T0013> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 10000.0 ;
+    miu:description "M-Pesa payment" ;
+    miu:transactionDate "2024-02-20"^^xsd:date ;
+    miu:transactionId "T0013" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0006> .
+
+<http://data.miu.ac.ke/resource/transaction/T0014> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Database Systems" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/CS102> ;
+    miu:transactionDate "2024-01-29"^^xsd:date ;
+    miu:transactionId "T0014" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0007> .
+
+<http://data.miu.ac.ke/resource/transaction/T0015> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 25000.0 ;
+    miu:description "Bank deposit" ;
+    miu:transactionDate "2024-02-14"^^xsd:date ;
+    miu:transactionId "T0015" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0007> .
+
+<http://data.miu.ac.ke/resource/transaction/T0016> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 25000.0 ;
+    miu:description "Tuition - Business Research Methods" ;
+    miu:relatesToCourse <http://data.miu.ac.ke/resource/course/BUS202> ;
+    miu:transactionDate "2022-08-01"^^xsd:date ;
+    miu:transactionId "T0016" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0001> .
+
+<http://data.miu.ac.ke/resource/transaction/T0017> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 25000.0 ;
+    miu:description "Bank deposit" ;
+    miu:transactionDate "2022-08-15"^^xsd:date ;
+    miu:transactionId "T0017" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0001> .
+
+<http://data.miu.ac.ke/resource/transaction/T0018> a miu:Charge,
+        miu:FinancialTransaction ;
+    miu:amountKES 5000.0 ;
+    miu:description "Admission fee" ;
+    miu:transactionDate "2024-09-02"^^xsd:date ;
+    miu:transactionId "T0018" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0008> .
+
+<http://data.miu.ac.ke/resource/transaction/T0019> a miu:FinancialTransaction,
+        miu:Payment ;
+    miu:amountKES 5000.0 ;
+    miu:description "M-Pesa payment" ;
+    miu:transactionDate "2024-09-02"^^xsd:date ;
+    miu:transactionId "T0019" ;
+    miu:transactionOf <http://data.miu.ac.ke/resource/student/S0008> .
+
+<http://data.miu.ac.ke/resource/course/COM101> a miu:Course ;
+    miu:courseCode "COM101" ;
+    miu:courseTitle "Introduction to Communication" ;
+    miu:credits 3 ;
+    miu:offeredBy <http://data.miu.ac.ke/resource/department/COMM> .
+
+<http://data.miu.ac.ke/resource/course/CS201> a miu:Course ;
+    miu:courseCode "CS201" ;
+    miu:courseTitle "Data Structures" ;
+    miu:credits 4 ;
+    miu:offeredBy <http://data.miu.ac.ke/resource/department/COMP> .
+
+<http://data.miu.ac.ke/resource/department/COMM> a miu:Department ;
+    miu:departmentCode "COMM" ;
+    miu:departmentName "Communication" ;
+    miu:hasMember <http://data.miu.ac.ke/resource/student/S0005>,
+        <http://data.miu.ac.ke/resource/student/S0008> ;
+    miu:offersCourse <http://data.miu.ac.ke/resource/course/COM101> .
+
+<http://data.miu.ac.ke/resource/student/S0008> a miu:Person,
+        miu:Student ;
+    miu:admissionDate "2024-08-30"^^xsd:date ;
+    miu:admissionNumber "ADM/2024/007" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/COMM> ;
+    miu:dateOfBirth "2005-06-25"^^xsd:date ;
+    miu:email "kevin.mutua@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0007" ;
+    miu:firstName "Kevin" ;
+    miu:fullName "Kevin Mutua" ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0018>,
+        <http://data.miu.ac.ke/resource/transaction/T0019> ;
+    miu:lastName "Mutua" ;
+    miu:studentNumber "S0008" .
+
+<http://data.miu.ac.ke/resource/student/S0001> a miu:Alumnus,
+        miu:Person,
+        miu:Student ;
+    miu:admissionDate "2020-01-20"^^xsd:date ;
+    miu:admissionNumber "ADM/2020/014" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/BUS> ;
+    miu:dateOfBirth "2002-12-01"^^xsd:date ;
+    miu:email "esther.chebet@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0114" ;
+    miu:firstName "Esther" ;
+    miu:fullName "Esther Chebet" ;
+    miu:hasEnrolment <http://data.miu.ac.ke/resource/enrolment/S0001-2022-S2-BUS202> ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0016>,
+        <http://data.miu.ac.ke/resource/transaction/T0017> ;
+    miu:lastName "Chebet" ;
+    miu:registrationNumber "MIU/BS/20/0114" ;
+    miu:studentNumber "S0001" .
+
+<http://data.miu.ac.ke/resource/student/S0005> a miu:Person,
+        miu:Student ;
+    miu:admissionDate "2024-01-20"^^xsd:date ;
+    miu:admissionNumber "ADM/2024/004" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/COMM> ;
+    miu:dateOfBirth "2003-05-30"^^xsd:date ;
+    miu:email "peter.mwangi@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0004" ;
+    miu:firstName "Peter" ;
+    miu:fullName "Peter Mwangi" ;
+    miu:hasEnrolment <http://data.miu.ac.ke/resource/enrolment/S0005-2024-S1-COM101> ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0010>,
+        <http://data.miu.ac.ke/resource/transaction/T0011> ;
+    miu:lastName "Mwangi" ;
+    miu:registrationNumber "MIU/CM/24/0004" ;
+    miu:studentNumber "S0005" .
+
+<http://data.miu.ac.ke/resource/student/S0006> a miu:Person,
+        miu:Student ;
+    miu:admissionDate "2024-01-22"^^xsd:date ;
+    miu:admissionNumber "ADM/2024/005" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/BUS> ;
+    miu:dateOfBirth "2005-01-09"^^xsd:date ;
+    miu:email "faith.njeri@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0005" ;
+    miu:firstName "Faith" ;
+    miu:fullName "Faith Njeri" ;
+    miu:hasEnrolment <http://data.miu.ac.ke/resource/enrolment/S0006-2024-S1-BUS201> ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0012>,
+        <http://data.miu.ac.ke/resource/transaction/T0013> ;
+    miu:lastName "Njeri" ;
+    miu:registrationNumber "MIU/BS/24/0005" ;
+    miu:studentNumber "S0006" .
+
+<http://data.miu.ac.ke/resource/student/S0007> a miu:Person,
+        miu:Student ;
+    miu:admissionDate "2024-01-25"^^xsd:date ;
+    miu:admissionNumber "ADM/2024/006" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/COMP> ;
+    miu:dateOfBirth "2004-09-18"^^xsd:date ;
+    miu:email "brian.otieno@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0006" ;
+    miu:firstName "Brian" ;
+    miu:fullName "Brian Otieno" ;
+    miu:hasEnrolment <http://data.miu.ac.ke/resource/enrolment/S0007-2024-S1-CS102> ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0014>,
+        <http://data.miu.ac.ke/resource/transaction/T0015> ;
+    miu:lastName "Otieno" ;
+    miu:registrationNumber "MIU/CS/24/0006" ;
+    miu:studentNumber "S0007" .
+
+<http://data.miu.ac.ke/resource/course/BUS201> a miu:Course ;
+    miu:courseCode "BUS201" ;
+    miu:courseTitle "Principles of Management" ;
+    miu:credits 3 ;
+    miu:offeredBy <http://data.miu.ac.ke/resource/department/BUS> .
+
+<http://data.miu.ac.ke/resource/course/BUS202> a miu:Course ;
+    miu:courseCode "BUS202" ;
+    miu:courseTitle "Business Research Methods" ;
+    miu:credits 3 ;
+    miu:offeredBy <http://data.miu.ac.ke/resource/department/BUS> .
+
+<http://data.miu.ac.ke/resource/course/CS101> a miu:Course ;
+    miu:courseCode "CS101" ;
+    miu:courseTitle "Introduction to Programming" ;
+    miu:credits 3 ;
+    miu:offeredBy <http://data.miu.ac.ke/resource/department/COMP> .
+
+<http://data.miu.ac.ke/resource/course/CS102> a miu:Course ;
+    miu:courseCode "CS102" ;
+    miu:courseTitle "Database Systems" ;
+    miu:credits 3 ;
+    miu:offeredBy <http://data.miu.ac.ke/resource/department/COMP> .
+
+<http://data.miu.ac.ke/resource/department/BUS> a miu:Department ;
+    miu:departmentCode "BUS" ;
+    miu:departmentName "Business" ;
+    miu:hasMember <http://data.miu.ac.ke/resource/student/S0001>,
+        <http://data.miu.ac.ke/resource/student/S0003>,
+        <http://data.miu.ac.ke/resource/student/S0006> ;
+    miu:offersCourse <http://data.miu.ac.ke/resource/course/BUS201>,
+        <http://data.miu.ac.ke/resource/course/BUS202> .
+
+<http://data.miu.ac.ke/resource/department/COMP> a miu:Department ;
+    miu:departmentCode "COMP" ;
+    miu:departmentName "Computing" ;
+    miu:hasMember <http://data.miu.ac.ke/resource/student/S0002>,
+        <http://data.miu.ac.ke/resource/student/S0004>,
+        <http://data.miu.ac.ke/resource/student/S0007> ;
+    miu:offersCourse <http://data.miu.ac.ke/resource/course/CS101>,
+        <http://data.miu.ac.ke/resource/course/CS102>,
+        <http://data.miu.ac.ke/resource/course/CS201> .
+
+<http://data.miu.ac.ke/resource/student/S0002> a miu:Person,
+        miu:Student ;
+    miu:admissionDate "2024-01-15"^^xsd:date ;
+    miu:admissionNumber "ADM/2024/001" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/COMP> ;
+    miu:dateOfBirth "2005-03-15"^^xsd:date ;
+    miu:email "mary.wanjiku@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0001" ;
+    miu:firstName "Mary" ;
+    miu:fullName "Mary Wanjiku" ;
+    miu:hasEnrolment <http://data.miu.ac.ke/resource/enrolment/S0002-2024-S1-CS101>,
+        <http://data.miu.ac.ke/resource/enrolment/S0002-2024-S1-CS102> ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0001>,
+        <http://data.miu.ac.ke/resource/transaction/T0002>,
+        <http://data.miu.ac.ke/resource/transaction/T0003> ;
+    miu:lastName "Wanjiku" ;
+    miu:registrationNumber "MIU/CS/24/0001" ;
+    miu:studentNumber "S0002" .
+
+<http://data.miu.ac.ke/resource/student/S0003> a miu:Person,
+        miu:Student ;
+    miu:admissionDate "2024-01-16"^^xsd:date ;
+    miu:admissionNumber "ADM/2024/002" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/BUS> ;
+    miu:dateOfBirth "2004-07-22"^^xsd:date ;
+    miu:email "john.kamau@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0002" ;
+    miu:firstName "John" ;
+    miu:fullName "John Kamau" ;
+    miu:hasEnrolment <http://data.miu.ac.ke/resource/enrolment/S0003-2024-S1-BUS201>,
+        <http://data.miu.ac.ke/resource/enrolment/S0003-2024-S1-BUS202> ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0004>,
+        <http://data.miu.ac.ke/resource/transaction/T0005>,
+        <http://data.miu.ac.ke/resource/transaction/T0006> ;
+    miu:lastName "Kamau" ;
+    miu:registrationNumber "MIU/BS/24/0002" ;
+    miu:studentNumber "S0003" .
+
+<http://data.miu.ac.ke/resource/student/S0004> a miu:Person,
+        miu:Student ;
+    miu:admissionDate "2024-01-18"^^xsd:date ;
+    miu:admissionNumber "ADM/2024/003" ;
+    miu:belongsToDepartment <http://data.miu.ac.ke/resource/department/COMP> ;
+    miu:dateOfBirth "2005-11-02"^^xsd:date ;
+    miu:email "grace.achieng@students.miu.ac.ke" ;
+    miu:financeReference "FIN-0003" ;
+    miu:firstName "Grace" ;
+    miu:fullName "Grace Achieng" ;
+    miu:hasEnrolment <http://data.miu.ac.ke/resource/enrolment/S0004-2024-S1-CS101>,
+        <http://data.miu.ac.ke/resource/enrolment/S0004-2024-S1-CS201> ;
+    miu:hasTransaction <http://data.miu.ac.ke/resource/transaction/T0007>,
+        <http://data.miu.ac.ke/resource/transaction/T0008>,
+        <http://data.miu.ac.ke/resource/transaction/T0009> ;
+    miu:lastName "Achieng" ;
+    miu:registrationNumber "MIU/CS/24/0003" ;
+    miu:studentNumber "S0004" .
+

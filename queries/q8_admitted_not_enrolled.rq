@@ -1,0 +1,12 @@
+# Q8. Data quality: admitted students with no enrolment yet.
+
+SELECT ?studentNumber ?name ?admissionDate ?department
+WHERE {
+  ?s a miu:Student ;
+     miu:studentNumber ?studentNumber ;
+     miu:fullName      ?name ;
+     miu:admissionDate ?admissionDate ;
+     miu:belongsToDepartment/miu:departmentName ?department .
+  FILTER NOT EXISTS { ?s miu:hasEnrolment ?e }
+}
+ORDER BY ?studentNumber

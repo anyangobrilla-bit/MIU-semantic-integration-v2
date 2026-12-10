@@ -1,0 +1,550 @@
+@prefix acad: <http://data.miu.ac.ke/source/academics#> .
+@prefix adm: <http://data.miu.ac.ke/source/admissions#> .
+@prefix fin: <http://data.miu.ac.ke/source/finance#> .
+@prefix link: <http://data.miu.ac.ke/source/linkage#> .
+
+<http://data.miu.ac.ke/source/academics#course/BUS201> a acad:Course ;
+    acad:code "BUS201" ;
+    acad:credits "3" ;
+    acad:department "BUS" ;
+    acad:title "Principles of Management" .
+
+<http://data.miu.ac.ke/source/academics#course/BUS202> a acad:Course ;
+    acad:code "BUS202" ;
+    acad:credits "3" ;
+    acad:department "BUS" ;
+    acad:title "Business Research Methods" .
+
+<http://data.miu.ac.ke/source/academics#course/COM101> a acad:Course ;
+    acad:code "COM101" ;
+    acad:credits "3" ;
+    acad:department "COMM" ;
+    acad:title "Introduction to Communication" .
+
+<http://data.miu.ac.ke/source/academics#course/CS101> a acad:Course ;
+    acad:code "CS101" ;
+    acad:credits "3" ;
+    acad:department "COMP" ;
+    acad:title "Introduction to Programming" .
+
+<http://data.miu.ac.ke/source/academics#course/CS102> a acad:Course ;
+    acad:code "CS102" ;
+    acad:credits "3" ;
+    acad:department "COMP" ;
+    acad:title "Database Systems" .
+
+<http://data.miu.ac.ke/source/academics#course/CS201> a acad:Course ;
+    acad:code "CS201" ;
+    acad:credits "4" ;
+    acad:department "COMP" ;
+    acad:title "Data Structures" .
+
+<http://data.miu.ac.ke/source/academics#department/BUS> a acad:Department ;
+    acad:code "BUS" ;
+    acad:name "Business" .
+
+<http://data.miu.ac.ke/source/academics#department/COMM> a acad:Department ;
+    acad:code "COMM" ;
+    acad:name "Communication" .
+
+<http://data.miu.ac.ke/source/academics#department/COMP> a acad:Department ;
+    acad:code "COMP" ;
+    acad:name "Computing" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FBS%2F20%2F0114%7C2022-S2%7CBUS202> a acad:Enrolment ;
+    acad:course "BUS202" ;
+    acad:grade "A" ;
+    acad:regNo "MIU/BS/20/0114" ;
+    acad:semester "2022-S2" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FBS%2F24%2F0002%7C2024-S1%7CBUS201> a acad:Enrolment ;
+    acad:course "BUS201" ;
+    acad:grade "B" ;
+    acad:regNo "MIU/BS/24/0002" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FBS%2F24%2F0002%7C2024-S1%7CBUS202> a acad:Enrolment ;
+    acad:course "BUS202" ;
+    acad:regNo "MIU/BS/24/0002" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FBS%2F24%2F0005%7C2024-S1%7CBUS201> a acad:Enrolment ;
+    acad:course "BUS201" ;
+    acad:regNo "MIU/BS/24/0005" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FCM%2F24%2F0004%7C2024-S1%7CCOM101> a acad:Enrolment ;
+    acad:course "COM101" ;
+    acad:grade "C" ;
+    acad:regNo "MIU/CM/24/0004" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FCS%2F24%2F0001%7C2024-S1%7CCS101> a acad:Enrolment ;
+    acad:course "CS101" ;
+    acad:grade "A" ;
+    acad:regNo "MIU/CS/24/0001" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FCS%2F24%2F0001%7C2024-S1%7CCS102> a acad:Enrolment ;
+    acad:course "CS102" ;
+    acad:grade "B" ;
+    acad:regNo "MIU/CS/24/0001" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FCS%2F24%2F0003%7C2024-S1%7CCS101> a acad:Enrolment ;
+    acad:course "CS101" ;
+    acad:grade "A" ;
+    acad:regNo "MIU/CS/24/0003" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FCS%2F24%2F0003%7C2024-S1%7CCS201> a acad:Enrolment ;
+    acad:course "CS201" ;
+    acad:regNo "MIU/CS/24/0003" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#enrolment/MIU%2FCS%2F24%2F0006%7C2024-S1%7CCS102> a acad:Enrolment ;
+    acad:course "CS102" ;
+    acad:grade "B" ;
+    acad:regNo "MIU/CS/24/0006" ;
+    acad:semester "2024-S1" .
+
+<http://data.miu.ac.ke/source/academics#student/MIU%2FBS%2F20%2F0114> a acad:Student ;
+    acad:dob "01/12/2002" ;
+    acad:email "esther.chebet@students.miu.ac.ke" ;
+    acad:fullName "Chebet, Esther" ;
+    acad:regNo "MIU/BS/20/0114" ;
+    acad:status "Graduated" .
+
+<http://data.miu.ac.ke/source/academics#student/MIU%2FBS%2F24%2F0002> a acad:Student ;
+    acad:dob "22/07/2004" ;
+    acad:email "john.kamau@students.miu.ac.ke" ;
+    acad:fullName "Kamau, John" ;
+    acad:regNo "MIU/BS/24/0002" ;
+    acad:status "Active" .
+
+<http://data.miu.ac.ke/source/academics#student/MIU%2FBS%2F24%2F0005> a acad:Student ;
+    acad:dob "09/01/2005" ;
+    acad:email "faith.njeri@students.miu.ac.ke" ;
+    acad:fullName "Njeri, Faith" ;
+    acad:regNo "MIU/BS/24/0005" ;
+    acad:status "Active" .
+
+<http://data.miu.ac.ke/source/academics#student/MIU%2FCM%2F24%2F0004> a acad:Student ;
+    acad:dob "30/05/2003" ;
+    acad:fullName "Mwangi, Peter" ;
+    acad:regNo "MIU/CM/24/0004" ;
+    acad:status "Active" .
+
+<http://data.miu.ac.ke/source/academics#student/MIU%2FCS%2F24%2F0001> a acad:Student ;
+    acad:dob "15/03/2005" ;
+    acad:email "Mary.Wanjiku@students.miu.ac.ke" ;
+    acad:fullName "WANJIKU, Mary" ;
+    acad:regNo "MIU/CS/24/0001" ;
+    acad:status "Active" .
+
+<http://data.miu.ac.ke/source/academics#student/MIU%2FCS%2F24%2F0003> a acad:Student ;
+    acad:dob "02/11/2005" ;
+    acad:email "GRACE.ACHIENG@students.miu.ac.ke" ;
+    acad:fullName "Achieng, Grace Atieno" ;
+    acad:regNo "MIU/CS/24/0003" ;
+    acad:status "Active" .
+
+<http://data.miu.ac.ke/source/academics#student/MIU%2FCS%2F24%2F0006> a acad:Student ;
+    acad:dob "18/09/2004" ;
+    acad:email "brian.otieno@students.miu.ac.ke" ;
+    acad:fullName "Otieno, Brian" ;
+    acad:regNo "MIU/CS/24/0006" ;
+    acad:status "Active" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2020%2F014> a adm:Applicant ;
+    adm:admission_date "2020-01-20" ;
+    adm:admission_no "ADM/2020/014" ;
+    adm:date_of_birth "2002-12-01" ;
+    adm:department "Business" ;
+    adm:email "esther.chebet@students.miu.ac.ke" ;
+    adm:first_name "Esther" ;
+    adm:last_name "Chebet" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2024%2F001> a adm:Applicant ;
+    adm:admission_date "2024-01-15" ;
+    adm:admission_no "ADM/2024/001" ;
+    adm:date_of_birth "2005-03-15" ;
+    adm:department "Computing" ;
+    adm:email "mary.wanjiku@students.miu.ac.ke" ;
+    adm:first_name "Mary" ;
+    adm:last_name "Wanjiku" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2024%2F002> a adm:Applicant ;
+    adm:admission_date "2024-01-16" ;
+    adm:admission_no "ADM/2024/002" ;
+    adm:date_of_birth "2004-07-22" ;
+    adm:department "Business" ;
+    adm:email "john.kamau@students.miu.ac.ke" ;
+    adm:first_name "John" ;
+    adm:last_name "Kamau" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2024%2F003> a adm:Applicant ;
+    adm:admission_date "2024-01-18" ;
+    adm:admission_no "ADM/2024/003" ;
+    adm:date_of_birth "2005-11-02" ;
+    adm:department "Computing" ;
+    adm:email "grace.achieng@students.miu.ac.ke" ;
+    adm:first_name "Grace" ;
+    adm:last_name "Achieng" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2024%2F004> a adm:Applicant ;
+    adm:admission_date "2024-01-20" ;
+    adm:admission_no "ADM/2024/004" ;
+    adm:date_of_birth "2003-05-30" ;
+    adm:department "Communication" ;
+    adm:email "peter.mwangi@students.miu.ac.ke" ;
+    adm:first_name "Peter" ;
+    adm:last_name "Mwangi" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2024%2F005> a adm:Applicant ;
+    adm:admission_date "2024-01-22" ;
+    adm:admission_no "ADM/2024/005" ;
+    adm:date_of_birth "2005-01-09" ;
+    adm:department "Business" ;
+    adm:email "faith.njeri@students.miu.ac.ke" ;
+    adm:first_name "Faith" ;
+    adm:last_name "Njeri" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2024%2F006> a adm:Applicant ;
+    adm:admission_date "2024-01-25" ;
+    adm:admission_no "ADM/2024/006" ;
+    adm:date_of_birth "2004-09-18" ;
+    adm:department "Computing" ;
+    adm:email "brian.otieno@students.miu.ac.ke" ;
+    adm:first_name "Brian" ;
+    adm:last_name "Otieno" .
+
+<http://data.miu.ac.ke/source/admissions#applicant/ADM%2F2024%2F007> a adm:Applicant ;
+    adm:admission_date "2024-08-30" ;
+    adm:admission_no "ADM/2024/007" ;
+    adm:date_of_birth "2005-06-25" ;
+    adm:department "Communication" ;
+    adm:email "kevin.mutua@students.miu.ac.ke" ;
+    adm:first_name "Kevin" ;
+    adm:last_name "Mutua" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0001> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Introduction to Programming" ;
+    fin:PayerEmail "mary.wanjiku@students.miu.ac.ke" ;
+    fin:PayerName "MARY WANJIKU" ;
+    fin:StudentRef "FIN-0001" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0001" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0002> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Database Systems" ;
+    fin:PayerEmail "mary.wanjiku@students.miu.ac.ke" ;
+    fin:PayerName "MARY WANJIKU" ;
+    fin:StudentRef "FIN-0001" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0002" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0003> a fin:Transaction ;
+    fin:Amount "KES 50,000" ;
+    fin:Description "M-Pesa payment" ;
+    fin:PayerEmail "mary.wanjiku@students.miu.ac.ke" ;
+    fin:PayerName "MARY WANJIKU" ;
+    fin:StudentRef "FIN-0001" ;
+    fin:TxnDate "2024-02-05" ;
+    fin:TxnID "T0003" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0004> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Principles of Management" ;
+    fin:PayerEmail "john.kamau@students.miu.ac.ke" ;
+    fin:PayerName "JOHN KAMAU" ;
+    fin:StudentRef "FIN-0002" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0004" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0005> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Business Research Methods" ;
+    fin:PayerEmail "john.kamau@students.miu.ac.ke" ;
+    fin:PayerName "JOHN KAMAU" ;
+    fin:StudentRef "FIN-0002" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0005" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0006> a fin:Transaction ;
+    fin:Amount "KES 30,000" ;
+    fin:Description "Bank deposit" ;
+    fin:PayerEmail "john.kamau@students.miu.ac.ke" ;
+    fin:PayerName "JOHN KAMAU" ;
+    fin:StudentRef "FIN-0002" ;
+    fin:TxnDate "2024-02-10" ;
+    fin:TxnID "T0006" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0007> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Introduction to Programming" ;
+    fin:PayerName "GRACE ACHIENG" ;
+    fin:StudentRef "FIN-0003" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0007" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0008> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Data Structures" ;
+    fin:PayerName "GRACE ACHIENG" ;
+    fin:StudentRef "FIN-0003" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0008" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0009> a fin:Transaction ;
+    fin:Amount "KES 30,000" ;
+    fin:Description "M-Pesa payment" ;
+    fin:PayerName "GRACE ACHIENG" ;
+    fin:StudentRef "FIN-0003" ;
+    fin:TxnDate "2024-03-01" ;
+    fin:TxnID "T0009" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0010> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Introduction to Communication" ;
+    fin:PayerEmail "peter.mwangi@students.miu.ac.ke" ;
+    fin:PayerName "PETER MWANGI" ;
+    fin:StudentRef "FIN-0004" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0010" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0011> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Bank deposit" ;
+    fin:PayerEmail "peter.mwangi@students.miu.ac.ke" ;
+    fin:PayerName "PETER MWANGI" ;
+    fin:StudentRef "FIN-0004" ;
+    fin:TxnDate "2024-02-02" ;
+    fin:TxnID "T0011" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0012> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Principles of Managment" ;
+    fin:PayerEmail "faith.njeri@students.miu.ac.ke" ;
+    fin:PayerName "FAITH NJERI" ;
+    fin:StudentRef "FIN-0005" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0012" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0013> a fin:Transaction ;
+    fin:Amount "KES 10,000" ;
+    fin:Description "M-Pesa payment" ;
+    fin:PayerEmail "faith.njeri@students.miu.ac.ke" ;
+    fin:PayerName "FAITH NJERI" ;
+    fin:StudentRef "FIN-0005" ;
+    fin:TxnDate "2024-02-20" ;
+    fin:TxnID "T0013" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0014> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Database Systems" ;
+    fin:PayerName "OTIENO BRIAN" ;
+    fin:StudentRef "FIN-0006" ;
+    fin:TxnDate "2024-01-29" ;
+    fin:TxnID "T0014" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0015> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Bank deposit" ;
+    fin:PayerName "OTIENO BRIAN" ;
+    fin:StudentRef "FIN-0006" ;
+    fin:TxnDate "2024-02-14" ;
+    fin:TxnID "T0015" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0016> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Tuition - Business Research Methods" ;
+    fin:PayerEmail "esther.chebet@students.miu.ac.ke" ;
+    fin:PayerName "ESTHER CHEBET" ;
+    fin:StudentRef "FIN-0114" ;
+    fin:TxnDate "2022-08-01" ;
+    fin:TxnID "T0016" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0017> a fin:Transaction ;
+    fin:Amount "KES 25,000" ;
+    fin:Description "Bank deposit" ;
+    fin:PayerEmail "esther.chebet@students.miu.ac.ke" ;
+    fin:PayerName "ESTHER CHEBET" ;
+    fin:StudentRef "FIN-0114" ;
+    fin:TxnDate "2022-08-15" ;
+    fin:TxnID "T0017" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0018> a fin:Transaction ;
+    fin:Amount "KES 5,000" ;
+    fin:Description "Admission fee" ;
+    fin:PayerEmail "kevin.mutua@students.miu.ac.ke" ;
+    fin:PayerName "KEVIN MUTUA" ;
+    fin:StudentRef "FIN-0007" ;
+    fin:TxnDate "2024-09-02" ;
+    fin:TxnID "T0018" ;
+    fin:Type "CHARGE" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0019> a fin:Transaction ;
+    fin:Amount "KES 5,000" ;
+    fin:Description "M-Pesa payment" ;
+    fin:PayerEmail "kevin.mutua@students.miu.ac.ke" ;
+    fin:PayerName "KEVIN MUTUA" ;
+    fin:StudentRef "FIN-0007" ;
+    fin:TxnDate "2024-09-02" ;
+    fin:TxnID "T0019" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/finance#transaction/T0020> a fin:Transaction ;
+    fin:Amount "KES 10,000" ;
+    fin:Description "Bank deposit" ;
+    fin:PayerName "SAMUEL KIPROTICH" ;
+    fin:StudentRef "FIN-0099" ;
+    fin:TxnDate "2024-03-12" ;
+    fin:TxnID "T0020" ;
+    fin:Type "PAYMENT" .
+
+<http://data.miu.ac.ke/source/linkage#course-link/1> a link:CourseLink ;
+    link:course_code "CS101" ;
+    link:description "Tuition - Introduction to Programming" ;
+    link:method "exact title" ;
+    link:score "1.0" .
+
+<http://data.miu.ac.ke/source/linkage#course-link/2> a link:CourseLink ;
+    link:course_code "CS102" ;
+    link:description "Tuition - Database Systems" ;
+    link:method "exact title" ;
+    link:score "1.0" .
+
+<http://data.miu.ac.ke/source/linkage#course-link/3> a link:CourseLink ;
+    link:course_code "BUS201" ;
+    link:description "Tuition - Principles of Management" ;
+    link:method "exact title" ;
+    link:score "1.0" .
+
+<http://data.miu.ac.ke/source/linkage#course-link/4> a link:CourseLink ;
+    link:course_code "BUS202" ;
+    link:description "Tuition - Business Research Methods" ;
+    link:method "exact title" ;
+    link:score "1.0" .
+
+<http://data.miu.ac.ke/source/linkage#course-link/5> a link:CourseLink ;
+    link:course_code "CS201" ;
+    link:description "Tuition - Data Structures" ;
+    link:method "exact title" ;
+    link:score "1.0" .
+
+<http://data.miu.ac.ke/source/linkage#course-link/6> a link:CourseLink ;
+    link:course_code "COM101" ;
+    link:description "Tuition - Introduction to Communication" ;
+    link:method "exact title" ;
+    link:score "1.0" .
+
+<http://data.miu.ac.ke/source/linkage#course-link/7> a link:CourseLink ;
+    link:course_code "BUS201" ;
+    link:description "Tuition - Principles of Managment" ;
+    link:method "fuzzy title" ;
+    link:score "0.98" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/1> a link:StudentLink ;
+    link:admission_no "ADM/2020/014" ;
+    link:fin_match_method "email" ;
+    link:fin_match_score "1.0" ;
+    link:finance_ref "FIN-0114" ;
+    link:reg_match_method "email" ;
+    link:reg_match_score "1.0" ;
+    link:reg_no "MIU/BS/20/0114" ;
+    link:student_id "S0001" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/2> a link:StudentLink ;
+    link:admission_no "ADM/2024/001" ;
+    link:fin_match_method "email" ;
+    link:fin_match_score "1.0" ;
+    link:finance_ref "FIN-0001" ;
+    link:reg_match_method "email" ;
+    link:reg_match_score "1.0" ;
+    link:reg_no "MIU/CS/24/0001" ;
+    link:student_id "S0002" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/3> a link:StudentLink ;
+    link:admission_no "ADM/2024/002" ;
+    link:fin_match_method "email" ;
+    link:fin_match_score "1.0" ;
+    link:finance_ref "FIN-0002" ;
+    link:reg_match_method "email" ;
+    link:reg_match_score "1.0" ;
+    link:reg_no "MIU/BS/24/0002" ;
+    link:student_id "S0003" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/4> a link:StudentLink ;
+    link:admission_no "ADM/2024/003" ;
+    link:fin_match_method "name (same words, any order)" ;
+    link:fin_match_score "0.9" ;
+    link:finance_ref "FIN-0003" ;
+    link:reg_match_method "email" ;
+    link:reg_match_score "1.0" ;
+    link:reg_no "MIU/CS/24/0003" ;
+    link:student_id "S0004" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/5> a link:StudentLink ;
+    link:admission_no "ADM/2024/004" ;
+    link:fin_match_method "email" ;
+    link:fin_match_score "1.0" ;
+    link:finance_ref "FIN-0004" ;
+    link:reg_match_method "name and date of birth" ;
+    link:reg_match_score "0.95" ;
+    link:reg_no "MIU/CM/24/0004" ;
+    link:student_id "S0005" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/6> a link:StudentLink ;
+    link:admission_no "ADM/2024/005" ;
+    link:fin_match_method "email" ;
+    link:fin_match_score "1.0" ;
+    link:finance_ref "FIN-0005" ;
+    link:reg_match_method "email" ;
+    link:reg_match_score "1.0" ;
+    link:reg_no "MIU/BS/24/0005" ;
+    link:student_id "S0006" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/7> a link:StudentLink ;
+    link:admission_no "ADM/2024/006" ;
+    link:fin_match_method "name (same words, any order)" ;
+    link:fin_match_score "0.9" ;
+    link:finance_ref "FIN-0006" ;
+    link:reg_match_method "email" ;
+    link:reg_match_score "1.0" ;
+    link:reg_no "MIU/CS/24/0006" ;
+    link:student_id "S0007" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/8> a link:StudentLink ;
+    link:admission_no "ADM/2024/007" ;
+    link:fin_match_method "email" ;
+    link:fin_match_score "1.0" ;
+    link:finance_ref "FIN-0007" ;
+    link:reg_match_method "no academic record" ;
+    link:reg_match_score "0.0" ;
+    link:student_id "S0008" .
+
+<http://data.miu.ac.ke/source/linkage#student-link/9> a link:StudentLink ;
+    link:fin_match_method "unmatched" ;
+    link:fin_match_score "0.0" ;
+    link:finance_ref "FIN-0099" .
+

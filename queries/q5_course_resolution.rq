@@ -1,0 +1,14 @@
+# Q5. How finance's course titles were resolved to catalogue courses.
+# Finance writes "Tuition - <title>", sometimes misspelt; the graph links
+# each charge to the course it is for.
+
+SELECT ?transactionId ?financeDescription ?courseCode ?catalogueTitle
+WHERE {
+  ?t a miu:Charge ;
+     miu:transactionId ?transactionId ;
+     miu:description   ?financeDescription ;
+     miu:relatesToCourse ?c .
+  ?c miu:courseCode  ?courseCode ;
+     miu:courseTitle ?catalogueTitle .
+}
+ORDER BY ?courseCode ?transactionId

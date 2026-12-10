@@ -1,0 +1,48 @@
+# Mapping 1: admission records -> miu:Student
+#
+# Admissions is the system of record for names, dates of birth and
+# departments. The crosswalk supplies the university-wide student number
+# and the IDs the same person has in academics and finance.
+
+CONSTRUCT {
+  ?student a miu:Student ;
+           miu:studentNumber      ?sid ;
+           miu:admissionNumber    ?admNo ;
+           miu:registrationNumber ?regNo ;
+           miu:financeReference   ?finRef ;
+           miu:firstName          ?first ;
+           miu:lastName           ?last ;
+           miu:fullName           ?full ;
+           miu:dateOfBirth        ?dob ;
+           miu:email              ?email ;
+           miu:admissionDate      ?admDate ;
+           miu:belongsToDepartment ?dept .
+}
+WHERE {
+  ?link a link:StudentLink ;
+        link:student_id   ?sid ;
+        link:admission_no ?admNo .
+  OPTIONAL { ?link link:reg_no ?regNo }
+  OPTIONAL { ?link link:finance_ref ?finRef }
+
+  ?app a adm:Applicant ;
+       adm:admission_no   ?admNo ;
+       adm:first_name     ?first ;
+       adm:last_name      ?last ;
+       adm:date_of_birth  ?dobText ;
+       adm:department     ?deptName ;
+       adm:admission_date ?admText .
+  OPTIONAL { ?app adm:email ?emailText }
+
+  # Admissions names departments in words; academics gives each a code.
+  ?d a acad:Department ;
+     acad:name ?deptName ;
+     acad:code ?deptCode .
+
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/student/", ?sid))         AS ?student)
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/department/", ?deptCode)) AS ?dept)
+  BIND (CONCAT(?first, " ", ?last)                       AS ?full)
+  BIND (STRDT(?dobText, xsd:date)                        AS ?dob)
+  BIND (STRDT(?admText, xsd:date)                        AS ?admDate)
+  BIND (LCASE(STR(?emailText))                           AS ?email)
+}

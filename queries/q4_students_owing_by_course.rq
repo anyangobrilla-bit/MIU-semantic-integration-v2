@@ -1,0 +1,26 @@
+# Q4. Students who owe fees, with their department, courses and balance.
+# The department comes from admissions, the courses from academics and the
+# balance from finance: before integration this needed all three systems.
+
+SELECT ?name ?department ?courses ?balance
+WHERE {
+  {
+    SELECT ?s (SUM(?signed) AS ?balance)
+    WHERE {
+      ?s miu:hasTransaction ?t .
+      { ?t a miu:Charge ;  miu:amountKES ?a . BIND (?a AS ?signed) }
+      UNION
+      { ?t a miu:Payment ; miu:amountKES ?a . BIND (-?a AS ?signed) }
+    }
+    GROUP BY ?s
+  }
+  FILTER (?balance > 0)
+  ?s miu:fullName ?name ;
+     miu:belongsToDepartment/miu:departmentName ?department .
+  {
+    SELECT ?s (GROUP_CONCAT(?code; separator=", ") AS ?courses)
+    WHERE { ?s miu:hasEnrolment/miu:isForCourse/miu:courseCode ?code . }
+    GROUP BY ?s
+  }
+}
+ORDER BY DESC(?balance)

@@ -1,0 +1,13 @@
+# Q7. Financial transactions by type, using inferred classes and links.
+# Uses the inferred superclass miu:FinancialTransaction and the inferred
+# inverse property miu:transactionOf.
+
+SELECT ?type (COUNT(?t) AS ?transactions) (SUM(?a) AS ?totalKES) (COUNT(DISTINCT ?s) AS ?students)
+WHERE {
+  ?t a miu:FinancialTransaction ;
+     miu:amountKES ?a ;
+     miu:transactionOf ?s .
+  BIND (IF(EXISTS { ?t a miu:Charge }, "Charge", "Payment") AS ?type)
+}
+GROUP BY ?type
+ORDER BY ?type

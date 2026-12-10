@@ -1,0 +1,19 @@
+# Mapping 4: academic status "Graduated" -> miu:Alumnus
+#
+# Only the subclass is asserted here. That an alumnus is also a Student
+# and a Person is left to the reasoner.
+
+CONSTRUCT {
+  ?student a miu:Alumnus .
+}
+WHERE {
+  ?s a acad:Student ;
+     acad:regNo  ?regNo ;
+     acad:status "Graduated" .
+
+  ?link a link:StudentLink ;
+        link:reg_no     ?regNo ;
+        link:student_id ?sid .
+
+  BIND (IRI(CONCAT("http://data.miu.ac.ke/resource/student/", ?sid)) AS ?student)
+}

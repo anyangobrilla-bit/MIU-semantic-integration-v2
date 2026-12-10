@@ -1,0 +1,16 @@
+# Q1. One profile per student, joining the three departments' IDs.
+# The name comes from admissions, the registration number from academics
+# and the finance reference from finance: three IDs, one person.
+
+SELECT ?studentNumber ?name ?department ?admissionNumber ?registrationNumber ?financeReference ?status
+WHERE {
+  ?s a miu:Student ;
+     miu:studentNumber   ?studentNumber ;
+     miu:fullName        ?name ;
+     miu:admissionNumber ?admissionNumber ;
+     miu:belongsToDepartment/miu:departmentName ?department .
+  OPTIONAL { ?s miu:registrationNumber ?registrationNumber }
+  OPTIONAL { ?s miu:financeReference   ?financeReference }
+  BIND (IF(EXISTS { ?s a miu:Alumnus }, "Alumnus", "Current") AS ?status)
+}
+ORDER BY ?studentNumber
