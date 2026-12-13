@@ -135,13 +135,13 @@ WHERE {
     GROUP BY ?s
   }
 }
-ORDER BY DESC(?balance)
+ORDER BY DESC(?balance) ?name
 ```
 
 | name | department | courses | balance |
 | --- | --- | --- | --- |
 | Grace Achieng | Computing | CS101, CS201 | 20,000 |
-| John Kamau | Business | BUS201, BUS202 | 20,000 |
+| John Kamau | Business | BUS202, BUS201 | 20,000 |
 | Faith Njeri | Business | BUS201 | 15,000 |
 
 ## Q5. How finance's course titles were resolved to catalogue courses.

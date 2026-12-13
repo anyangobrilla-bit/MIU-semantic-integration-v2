@@ -6,8 +6,17 @@ Each step can also be run on its own from the src folder, for example
 python src/run_queries.py. Console output is copied to output/run_log.txt.
 """
 
+import os
+import subprocess
 import sys
 from pathlib import Path
+
+# RDFLib stores results in Python sets, and Python shuffles set order on
+# every run unless the hash seed is fixed. A fixed seed makes results whose
+# order SPARQL leaves open (such as GROUP_CONCAT lists) the same every run.
+if os.environ.get("PYTHONHASHSEED") != "0":
+    env = dict(os.environ, PYTHONHASHSEED="0")
+    sys.exit(subprocess.run([sys.executable, *sys.argv], env=env).returncode)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
